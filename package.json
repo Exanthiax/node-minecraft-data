@@ -3,7 +3,7 @@
   "version": "3.120.0",
   "description": "Provide easy access to minecraft data in node.js",
   "main": "index.js",
-  "dataCommit": "27a038be6e617b9f7d5cb3e4e6c63090eb004ad5",
+  "dataCommit": "39c39951408caf65e003039e5383496cf2ae609b",
   "tonicExampleFilename": "example.js",
   "scripts": {
     "generate:types": "node typings/generate-typings.js",

@@ -35,6 +35,11 @@ describe('load', () => {
     assert.strictEqual(data.version.version, 776)
     assert.strictEqual(data.version.majorVersion, '26.2')
   })
+  it('loads pc 26.3', () => {
+    const data = require('minecraft-data')('26.3')
+    assert.strictEqual(data.version.version, 777)
+    assert.strictEqual(data.version.majorVersion, '26.3')
+  })
   it('loads pc 26.1.2 from the 26.1 data', () => {
     assert.strictEqual(require('minecraft-data')('26.1.2').version.majorVersion, '26.1')
   })
