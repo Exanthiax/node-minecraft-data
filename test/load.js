@@ -39,6 +39,14 @@ describe('load', () => {
   })
 })
 
+describe('data commit', () => {
+  it('matches the submodule', () => {
+    const { execFileSync } = require('child_process')
+    const submodule = execFileSync('git', ['ls-files', '--stage', 'minecraft-data'], { cwd: `${__dirname}/..`, encoding: 'utf8' }).split(' ')[1]
+    assert.strictEqual(require('../package.json').dataCommit, submodule)
+  })
+})
+
 describe('versions with block data have block state IDs', () => {
   const mcData = require('minecraft-data')
   const versions = require('minecraft-data').versions
