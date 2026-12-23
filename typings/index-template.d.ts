@@ -123,6 +123,8 @@ export interface IndexedData {
    */
   blockCollisionShapes: { blocks: { [name: string]: number | number[] }; shapes: { [id: string]: [number[]] } }
 
+  registries?: Record<string, { protocol_id: number, default?: string, entries: Record<string, { protocol_id: number }> }>
+
   loginPacket: LoginPacket
 
   items: { [id: number]: Item }

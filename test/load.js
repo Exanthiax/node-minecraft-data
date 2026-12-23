@@ -40,6 +40,25 @@ describe('load', () => {
     assert.strictEqual(data.version.version, 777)
     assert.strictEqual(data.version.majorVersion, '26.3')
   })
+  it('loads pc 26.4', () => {
+    const data = require('minecraft-data')('26.4')
+    assert.strictEqual(data.version.version, 778)
+    assert.strictEqual(data.version.minecraftVersion, '26.4')
+  })
+  it('loads pc 26.4.1', () => {
+    const data = require('minecraft-data')('26.4.1')
+    assert.strictEqual(data.version.version, 779)
+    assert.strictEqual(data.version.minecraftVersion, '26.4.1')
+    assert.strictEqual(data.version.majorVersion, '26.4')
+    assert(data.isNewerOrEqualTo('26.4'))
+  })
+  it('picks 26.4 and 26.4.1 by protocol number', () => {
+    assert.strictEqual(require('minecraft-data')(778).version.minecraftVersion, '26.4')
+    assert.strictEqual(require('minecraft-data')(779).version.minecraftVersion, '26.4.1')
+  })
+  it('exposes the static registries', () => {
+    assert.strictEqual(require('minecraft-data')('26.4.1').registries['minecraft:menu'].entries['minecraft:jukebox'].protocol_id, 8)
+  })
   it('loads pc 26.1.2 from the 26.1 data', () => {
     assert.strictEqual(require('minecraft-data')('26.1.2').version.majorVersion, '26.1')
   })
