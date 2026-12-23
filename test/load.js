@@ -1,5 +1,6 @@
 /* eslint-env mocha */
 const assert = require('assert')
+const path = require('path')
 
 describe('load', () => {
   it('loads the lib', () => {
@@ -28,6 +29,22 @@ describe('load', () => {
 
     const bedrock16220 = require('minecraft-data')('bedrock_1.16.220')
     assert.strictEqual(bedrock16220.isNewerOrEqualTo('1.16.210'), true, 'bedrock_1.16.220>bedrock_1.16.210')
+  })
+  it('loads pc 26.2', () => {
+    const data = require('minecraft-data')('26.2')
+    assert.strictEqual(data.version.version, 776)
+    assert.strictEqual(data.version.majorVersion, '26.2')
+  })
+  it('loads pc 26.1.2 from the 26.1 data', () => {
+    assert.strictEqual(require('minecraft-data')('26.1.2').version.majorVersion, '26.1')
+  })
+})
+
+describe('data commit', () => {
+  it('matches the submodule', () => {
+    const { execFileSync } = require('child_process')
+    const submodule = execFileSync('git', ['ls-files', '--stage', 'minecraft-data'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).split(' ')[1]
+    assert.strictEqual(require('../package.json').dataCommit, submodule)
   })
 })
 
