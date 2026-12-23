@@ -1,5 +1,6 @@
 /* eslint-env mocha */
 const assert = require('assert')
+const path = require('path')
 
 describe('load', () => {
   it('loads the lib', () => {
@@ -42,7 +43,7 @@ describe('load', () => {
 describe('data commit', () => {
   it('matches the submodule', () => {
     const { execFileSync } = require('child_process')
-    const submodule = execFileSync('git', ['ls-files', '--stage', 'minecraft-data'], { cwd: `${__dirname}/..`, encoding: 'utf8' }).split(' ')[1]
+    const submodule = execFileSync('git', ['ls-files', '--stage', 'minecraft-data'], { cwd: path.join(__dirname, '..'), encoding: 'utf8' }).split(' ')[1]
     assert.strictEqual(require('../package.json').dataCommit, submodule)
   })
 })
